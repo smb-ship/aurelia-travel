@@ -1,0 +1,22 @@
+---
+// variant: 'stacked' (primary wordmark), 'inline' (header), 'monogram' (secondary mark)
+const { variant = 'inline', tone = 'dark', class: cls = '' } = Astro.props;
+const color = tone === 'light' ? 'text-ivory' : 'text-espresso';
+---
+{variant === 'monogram' ? (
+  <svg viewBox="0 0 64 64" class={`h-14 w-14 ${color} ${cls}`} fill="none" stroke="currentColor" aria-label="Aurelia Travel monogram" role="img">
+    <circle cx="32" cy="32" r="29" stroke-width="1.2" />
+    <path d="M19 48 32 14l13 34" stroke-width="1.8" /><path d="M25 37h14" stroke-width="1.4" class="text-gold" stroke="#A8844A" />
+    <path d="M10 52h44" stroke-width=".8" stroke="#A8844A" />
+  </svg>
+) : variant === 'stacked' ? (
+  <div class={`inline-flex flex-col items-center ${color} ${cls}`} aria-label="Aurelia Travel">
+    <span class="font-serif text-5xl font-medium tracking-[0.32em] pl-[0.32em]">AURELIA</span>
+    <span class="mt-2 flex items-center gap-3 text-[0.65rem] font-medium uppercase tracking-[0.55em] text-gold"><span class="h-px w-8 bg-gold"></span>Travel<span class="h-px w-8 bg-gold"></span></span>
+  </div>
+) : (
+  <span class={`inline-flex items-baseline gap-2 ${color} ${cls}`} aria-label="Aurelia Travel">
+    <span class="font-serif text-2xl font-medium tracking-[0.28em]">AURELIA</span>
+    <span class="text-[0.58rem] font-medium uppercase tracking-[0.42em] text-gold">Travel</span>
+  </span>
+)}

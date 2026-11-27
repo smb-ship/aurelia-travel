@@ -1,0 +1,19 @@
+---
+// groups: [{ name: 'region', label: 'Region', options: ['Europe', ...] }]
+interface Props { target: string; groups?: { name: string; options: string[] }[]; placeholder?: string }
+const { target, groups = [], placeholder = 'Search' } = Astro.props;
+---
+<div data-filter-bar data-target={target} class="space-y-6 border-y border-espresso/10 py-8">
+  <label class="relative block">
+    <span class="sr-only">{placeholder}</span>
+    <input type="search" data-search placeholder={placeholder} class="field pl-9 text-lg" autocomplete="off" />
+    <span class="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-gold"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+  </label>
+  {groups.map((g) => (
+    <div role="group" aria-label={`Filter by ${g.name}`} class="flex flex-wrap items-center gap-2">
+      <button type="button" class="chip" data-group={g.name} data-value="all" aria-pressed="true">All</button>
+      {g.options.map((o) => <button type="button" class="chip" data-group={g.name} data-value={o} aria-pressed="false">{o}</button>)}
+    </div>
+  ))}
+</div>
+<p class="mt-6 text-sm text-espresso/60" data-count={target} aria-live="polite"></p>

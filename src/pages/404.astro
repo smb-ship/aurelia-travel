@@ -1,0 +1,8 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Scene from '../components/Scene.astro';
+---
+<Layout title="Page not found" noindex>
+  <section class="relative isolate flex min-h-[70vh] items-center overflow-hidden"><div class="absolute inset-0 -z-10"><Scene kind="dunes" seed={5} /></div>
+    <div class="container-x text-center"><p class="eyebrow !text-espresso">404</p><h1 class="display mt-4">This road leads nowhere.</h1><p class="mt-4">Let’s find you a better one.</p><a href="/" class="btn-primary mt-8">Return home</a></div></section>
+</Layout>

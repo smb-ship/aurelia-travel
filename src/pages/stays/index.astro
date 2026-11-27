@@ -1,0 +1,23 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Card from '../../components/Card.astro';
+import FilterBar from '../../components/FilterBar.astro';
+import { stays, stayTypes } from '../../data/stays';
+import { destinations } from '../../data/destinations';
+const name = (s: string) => destinations.find((d) => d.slug === s)?.name ?? '';
+---
+<Layout title="Stays" description="Boutique hotels, luxury resorts, private villas and unique stays, curated by Aurelia Travel.">
+  <section class="container-x pb-16 pt-20"><p class="eyebrow">Stays</p><h1 class="display mt-5 max-w-4xl">Rooms with a <em class="italic font-normal">point of view.</em></h1>
+    <p class="lead mt-6 max-w-xl">Boutique hotels, resorts, villas and singular stays, each visited and chosen for character.</p>
+    <p class="mt-6 inline-block border border-gold/50 bg-champagne/60 px-4 py-2 text-xs uppercase tracking-[0.14em]">Demonstration data: prices are samples, availability is not live and nothing can be booked.</p></section>
+  <section class="container-x pb-28">
+    <FilterBar target="stay-grid" placeholder="Search stays, places or amenities" groups={[{ name: 'type', options: [...stayTypes] }, { name: 'band', options: ['$$$', '$$$$', '$$$$$'] }]} />
+    <div id="stay-grid" class="mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+      {stays.map((s) => (
+        <Card href={`/stays/${s.slug}`} kind={s.kind} seed={s.seed} photo={s.photo} eyebrow={s.type} title={s.name} text={s.description} meta={`${s.location} · ${s.band} · from $${s.from} (sample)`} ratio="aspect-[4/3]"
+          attrs={{ 'data-type': s.type, 'data-band': s.band, 'data-text': `${s.name} ${s.location} ${s.type} ${name(s.destination)} ${s.amenities.join(' ')}`.toLowerCase() }} />
+      ))}
+    </div>
+    <p data-empty="stay-grid" hidden class="py-16 text-center font-serif text-2xl text-espresso/60">No stays match your search. Try clearing a filter.</p>
+  </section>
+</Layout>

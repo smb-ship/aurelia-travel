@@ -1,0 +1,16 @@
+---
+import Scene from './Scene.astro';
+interface Props { href: string; kind: string; seed: number; photo?: string; eyebrow?: string; title: string; text?: string; meta?: string; ratio?: string; attrs?: Record<string, string>; }
+const { href, kind, seed, photo, eyebrow, title, text, meta, ratio = 'aspect-[4/5]', attrs = {} } = Astro.props;
+---
+<a href={href} {...attrs} data-item class="group block">
+  <div class={`relative overflow-hidden bg-sand ${ratio}`}>
+    <Scene kind={kind} seed={seed} photo={photo} alt={title} class="transition-transform duration-[1200ms] ease-out group-hover:scale-105" />
+  </div>
+  <div class="pt-5">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h3 class="mt-2 font-serif text-2xl leading-snug transition-colors group-hover:text-gold">{title}</h3>
+    {text && <p class="mt-2 text-[0.95rem] leading-relaxed text-espresso/70">{text}</p>}
+    {meta && <p class="mt-3 text-xs uppercase tracking-[0.16em] text-espresso/55">{meta}</p>}
+  </div>
+</a>

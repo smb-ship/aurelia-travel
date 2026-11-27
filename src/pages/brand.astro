@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Logo from '../components/Logo.astro';
+import Scene from '../components/Scene.astro';
+import Icon from '../components/Icon.astro';
+const colors = [['Warm Ivory', '#FAF6EE', 'Page background'], ['Champagne Beige', '#EFE4D0', 'Soft sections'], ['Soft Sand', '#E3D3B8', 'Placeholders, dividers'], ['Muted Gold', '#A8844A', 'Accents, eyebrows, links'], ['Deep Espresso', '#2B1D14', 'Text, dark sections'], ['Olive', '#6B6B47', 'Rare natural accent']];
+const social = [['coast', 11, 'Slow mornings, sea air.'], ['mountains', 12, 'Fewer places, chosen better.'], ['dunes', 13, 'Travel Beyond the Ordinary.']];
+---
+<Layout title="Brand guidelines" description="The Aurelia Travel visual identity: logo, colour, typography, buttons, imagery and social direction.">
+  <section class="container-x pb-12 pt-20"><p class="eyebrow">Brand guidelines</p><h1 class="display mt-5">The Aurelia <em class="italic font-normal">identity.</em></h1><p class="lead mt-6 max-w-xl">Elegant, sophisticated, aspirational, warm, contemporary and trustworthy. Full written guidelines live in <code>docs/BRAND-GUIDELINES.md</code>.</p></section>
+  <section class="container-x py-16"><h2 class="eyebrow">01 · Logo</h2>
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      <div class="flex h-64 items-center justify-center bg-champagne/60 md:col-span-2"><Logo variant="stacked" /></div>
+      <div class="flex h-64 items-center justify-center bg-espresso"><Logo variant="monogram" tone="light" class="!h-24 !w-24" /></div>
+      <div class="flex h-32 items-center justify-center border border-espresso/15"><Logo /></div>
+      <div class="flex h-32 items-center justify-center bg-espresso md:col-span-2"><Logo tone="light" /></div></div>
+    <p class="mt-6 max-w-2xl text-espresso/70">Primary wordmark: AURELIA in widely tracked Cormorant Garamond with a gold TRAVEL descriptor flanked by rules. Secondary: the monogram, an A that doubles as a mountain over a horizon line. Keep clear space equal to the height of the A; never recolour outside ivory, espresso or gold.</p></section>
+  <section class="container-x py-16"><h2 class="eyebrow">02 · Colour</h2>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">{colors.map(([n, h, u]) => <div><div class="h-28 border border-espresso/10" style={`background:${h}`}></div><p class="mt-3 font-serif text-xl">{n}</p><p class="text-xs tracking-widest text-espresso/60">{h}</p><p class="text-xs text-espresso/60">{u}</p></div>)}</div></section>
+  <section class="container-x py-16"><h2 class="eyebrow">03 · Typography</h2>
+    <div class="mt-8 grid gap-10 md:grid-cols-2"><div><p class="text-xs uppercase tracking-widest text-espresso/60">Headings · Cormorant Garamond</p><p class="mt-3 font-serif text-7xl leading-none">Aa</p><p class="mt-4 font-serif text-4xl">Somewhere beautiful is waiting.</p></div>
+    <div><p class="text-xs uppercase tracking-widest text-espresso/60">Body · Inter</p><p class="mt-3 font-sans text-7xl leading-none">Aa</p><p class="lead mt-4">Discover extraordinary places, thoughtfully curated experiences and journeys worth remembering.</p></div></div></section>
+  <section class="container-x py-16"><h2 class="eyebrow">04 · Buttons</h2><div class="mt-8 flex flex-wrap gap-4"><span class="btn-primary">Primary</span><span class="btn-gold">Accent</span><span class="btn-ghost">Secondary</span><span class="btn-light bg-espresso">On dark</span></div></section>
+  <section class="container-x py-16"><h2 class="eyebrow">05 · Icons and imagery</h2>
+    <div class="mt-8 flex flex-wrap gap-6 text-gold">{['compass', 'map-pin', 'calendar', 'clock', 'mail', 'check', 'arrow-right'].map((n) => <Icon name={n} size={32} />)}</div>
+    <p class="mt-6 max-w-2xl text-espresso/70">Icons: Lucide line icons, 1.5px stroke, gold or espresso only. Imagery: large, cinematic, natural light, warm tones, few people, generous negative space; crop asymmetrically and avoid oversaturation or filters.</p></section>
+  <section class="container-x pb-28 pt-16"><h2 class="eyebrow">06 · Social direction</h2>
+    <div class="mt-8 grid gap-4 sm:grid-cols-3">{social.map(([k, s, t]) => <div class="relative aspect-square overflow-hidden"><Scene kind={k as string} seed={s as number} /><div class="absolute inset-0 bg-espresso/25"></div><p class="absolute inset-x-0 bottom-0 p-6 font-serif text-3xl italic text-ivory">{t}</p></div>)}</div>
+    <p class="mt-6 max-w-2xl text-espresso/70">Square and 4:5 tiles: one image, one short serif line, the monogram in a corner. Consistent warm grade, no stickers, no gradients.</p></section>
+</Layout>

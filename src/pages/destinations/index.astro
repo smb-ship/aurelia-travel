@@ -1,0 +1,37 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Card from '../../components/Card.astro';
+import FilterBar from '../../components/FilterBar.astro';
+import Scene from '../../components/Scene.astro';
+import { destinations } from '../../data/destinations';
+import { regions } from '../../data/types';
+const top = destinations.filter((d) => d.featured).slice(0, 3);
+---
+<Layout title="Destinations" description="Discover handpicked destinations across Europe, Asia, the Middle East, Africa and the Americas.">
+  <section class="container-x pb-16 pt-20">
+    <p class="eyebrow">Destinations</p>
+    <h1 class="display mt-5 max-w-4xl">The world, <em class="italic font-normal">edited.</em></h1>
+    <p class="lead mt-6 max-w-xl">Eleven places across five regions, each chosen for character, craft and the quality of its welcome.</p>
+  </section>
+  <section class="container-x pb-20">
+    <div class="grid gap-4 md:grid-cols-12 md:grid-rows-2">
+      {top.map((d, i) => (
+        <a href={`/destinations/${d.slug}`} class={`group relative block overflow-hidden bg-sand ${['md:col-span-7 md:row-span-2 min-h-[28rem]', 'md:col-span-5 min-h-[14rem]', 'md:col-span-5 min-h-[14rem]'][i]}`}>
+          <Scene kind={d.kind} seed={d.seed} photo={d.photo} alt={d.name} class="transition-transform duration-[1400ms] group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-espresso/70 to-transparent"></div>
+          <div class="absolute bottom-0 p-6 text-ivory"><p class="eyebrow !text-ivory/80">Featured · {d.region}</p><h2 class="mt-1 font-serif text-3xl md:text-4xl">{d.name}</h2></div>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="container-x pb-28">
+    <FilterBar target="dest-grid" placeholder="Search destinations, countries or experiences" groups={[{ name: 'region', options: regions }]} />
+    <div id="dest-grid" class="mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+      {destinations.map((d) => (
+        <Card href={`/destinations/${d.slug}`} kind={d.kind} seed={d.seed} photo={d.photo} eyebrow={`${d.region} · ${d.country}`} title={d.name} text={d.tagline}
+          attrs={{ 'data-region': d.region, 'data-text': `${d.name} ${d.country} ${d.region} ${d.tagline} ${d.highlights.join(' ')}`.toLowerCase() }} />
+      ))}
+    </div>
+    <p data-empty="dest-grid" hidden class="py-16 text-center font-serif text-2xl text-espresso/60">No destinations match your search. Try another word or clear the filters.</p>
+  </section>
+</Layout>

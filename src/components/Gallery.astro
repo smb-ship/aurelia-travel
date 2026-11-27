@@ -1,0 +1,25 @@
+---
+import Scene from './Scene.astro';
+import Icon from './Icon.astro';
+interface Props { kind: string; seed: number; name: string; photos?: (string | undefined)[] }
+const { kind, seed, name, photos = [] } = Astro.props;
+const spans = ['col-span-2 row-span-2', 'col-span-1', 'col-span-1', 'col-span-1 row-span-2', 'col-span-2', 'col-span-1'];
+---
+<div class="grid auto-rows-[9rem] grid-cols-2 gap-3 sm:auto-rows-[11rem] md:grid-cols-4">
+  {spans.map((s, i) => (
+    <button type="button" data-tile class={`group relative overflow-hidden bg-sand ${s} ${i === 4 ? 'md:col-span-2' : ''}`} aria-label={`Open image ${i + 1} of ${name}`}>
+      <Scene kind={kind} seed={seed + i * 7} photo={photos[i]} alt={`${name}, view ${i + 1}`} class="transition-transform duration-[1200ms] group-hover:scale-105" />
+    </button>
+  ))}
+</div>
+<dialog data-lightbox aria-label={`${name} gallery`} class="m-auto w-[min(92vw,70rem)] bg-espresso p-0 text-ivory backdrop:bg-espresso/85">
+  <div class="relative aspect-[4/3] w-full md:aspect-[16/10]"><div data-slot class="absolute inset-0"></div></div>
+  <div class="flex items-center justify-between px-4 py-3 text-sm">
+    <span data-counter class="tracking-widest"></span>
+    <div class="flex gap-2">
+      <button type="button" data-prev class="p-2 hover:text-gold" aria-label="Previous image"><Icon name="chevron-left" /></button>
+      <button type="button" data-next class="p-2 hover:text-gold" aria-label="Next image"><Icon name="chevron-right" /></button>
+      <button type="button" data-close class="p-2 hover:text-gold" aria-label="Close gallery"><Icon name="x" /></button>
+    </div>
+  </div>
+</dialog>

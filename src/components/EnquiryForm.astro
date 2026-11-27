@@ -1,0 +1,30 @@
+---
+import { destinations } from '../data/destinations';
+import Icon from './Icon.astro';
+interface Props { defaultDest?: string; note?: string; compact?: boolean }
+const { defaultDest = '', note = '', compact = false } = Astro.props;
+const endpoint = import.meta.env.PUBLIC_ENQUIRY_ENDPOINT ?? '';
+---
+<div data-enquiry-root>
+  <form novalidate data-default={defaultDest} data-endpoint={endpoint} class="grid gap-x-8 gap-y-5 md:grid-cols-2" aria-label="Travel enquiry">
+    <div><label class="label" for="e-name">Full name</label><input class="field" id="e-name" name="name" autocomplete="name" required /><p class="err" data-err="name" role="alert"></p></div>
+    <div><label class="label" for="e-email">Email</label><input class="field" id="e-email" name="email" type="email" autocomplete="email" required /><p class="err" data-err="email" role="alert"></p></div>
+    <div class="md:col-span-2"><label class="label" for="e-dest">Destination of interest</label>
+      <select class="field" id="e-dest" name="destination" required>
+        <option value="">Select a destination</option>
+        <option value="not-sure">Not sure yet, inspire me</option>
+        {destinations.map((d) => <option value={d.slug} selected={d.slug === defaultDest}>{d.name}, {d.country}</option>)}
+      </select><p class="err" data-err="destination" role="alert"></p></div>
+    <div><label class="label" for="e-start">Departure</label><input class="field" id="e-start" name="start" type="date" /><p class="err" data-err="start"></p></div>
+    <div><label class="label" for="e-end">Return</label><input class="field" id="e-end" name="end" type="date" /><p class="err" data-err="end" role="alert"></p></div>
+    <div><label class="label" for="e-trav">Number of travellers</label><input class="field" id="e-trav" name="travelers" type="number" min="1" max="30" value="2" required /><p class="err" data-err="travelers" role="alert"></p></div>
+    <div class="md:col-span-2"><label class="label" for="e-msg">Message</label><textarea class="field" id="e-msg" name="message" rows={compact ? 3 : 5} placeholder="Tell us what would make this journey unforgettable" required>{note}</textarea><p class="err" data-err="message" role="alert"></p></div>
+    <div class="md:col-span-2 flex flex-wrap items-center gap-4"><button type="submit" class="btn-primary">Send enquiry <Icon name="arrow-right" size={16} /></button><p data-status class="text-sm text-[#8a3b2e]" role="alert"></p></div>
+  </form>
+  <div data-confirm hidden tabindex="-1" role="status" class="border border-gold/40 bg-champagne/60 p-10 text-center">
+    <span class="mx-auto mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-gold text-white"><Icon name="check" size={22} /></span>
+    <h3 class="font-serif text-3xl">Thank you, <span data-name></span>.</h3>
+    <p class="mx-auto mt-3 max-w-md text-espresso/70">Your enquiry has been received. A travel designer would reply within two working days.</p>
+    <p data-demo class="mx-auto mt-4 max-w-md text-xs uppercase tracking-[0.14em] text-espresso/50">Demo mode: nothing was sent or stored.</p>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../data/site';
+import { regions } from '../data/types';
+---
+<footer class="bg-champagne/50">
+  <div class="container-x grid gap-12 py-16 md:grid-cols-4">
+    <div class="md:col-span-2"><Logo variant="stacked" class="!items-start" /><p class="mt-6 max-w-sm text-espresso/70">{site.tagline} Thoughtfully curated destinations, stays and journeys for the discerning traveller.</p></div>
+    <div><h2 class="eyebrow">Explore</h2><ul class="mt-4 space-y-2 text-sm">{site.nav.map((n) => <li><a class="link-u" href={n.href}>{n.label}</a></li>)}<li><a class="link-u" href="/contact">Contact</a></li><li><a class="link-u" href="/brand">Brand guidelines</a></li></ul></div>
+    <div><h2 class="eyebrow">Regions</h2><ul class="mt-4 space-y-2 text-sm">{regions.map((r) => <li><a class="link-u" href={`/destinations?region=${encodeURIComponent(r)}`}>{r}</a></li>)}</ul></div>
+  </div>
+  <div class="border-t border-espresso/10"><div class="container-x flex flex-col gap-2 py-6 text-xs text-espresso/55 md:flex-row md:justify-between"><p>© {new Date().getFullYear()} Aurelia Travel.</p><p>{site.demoNote}</p></div></div>
+</footer>

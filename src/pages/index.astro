@@ -1,0 +1,89 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Scene from '../components/Scene.astro';
+import Card from '../components/Card.astro';
+import Icon from '../components/Icon.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Newsletter from '../components/Newsletter.astro';
+import Logo from '../components/Logo.astro';
+import { destinations } from '../data/destinations';
+import { stays } from '../data/stays';
+import { experiences } from '../data/experiences';
+import { inspiration } from '../data/inspiration';
+import { site } from '../data/site';
+import { findPhoto } from '../lib/photos';
+const featured = destinations.filter((d) => d.featured).slice(0, 5);
+const ratios = ['aspect-[4/5] md:aspect-[3/4]', 'aspect-[4/3]', 'aspect-[4/5]', 'aspect-[4/3]', 'aspect-[3/4]'];
+const featStays = stays.filter((s) => s.featured).slice(0, 3);
+const featExp = experiences.filter((e) => e.featured).slice(0, 4);
+const destName = (s: string) => destinations.find((d) => d.slug === s)?.name ?? '';
+---
+<Layout title={site.name}>
+  <section class="relative isolate flex min-h-[88vh] items-end overflow-hidden bg-sand">
+    <div class="absolute inset-0 -z-10"><Scene kind="dunes" seed={3} photo={findPhoto('site', 'hero')} alt="" /></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-espresso/55 via-transparent to-ivory/30"></div>
+    <div class="container-x pb-20 pt-40 text-ivory">
+      <p class="eyebrow !text-ivory/90">{site.tagline}</p>
+      <h1 class="display mt-6 max-w-4xl">Somewhere Beautiful <em class="font-normal italic">Is Waiting.</em></h1>
+      <p class="mt-6 max-w-xl text-lg text-ivory/90">Discover extraordinary places, thoughtfully curated experiences, and journeys worth remembering.</p>
+      <form action="/destinations" method="get" class="mt-10 flex max-w-xl flex-col gap-3 bg-ivory p-2 text-espresso sm:flex-row" role="search">
+        <label class="flex flex-1 items-center gap-3 px-4"><Icon name="search" class="text-gold" /><span class="sr-only">Search destinations</span><input name="q" placeholder="Where would you like to go?" class="w-full bg-transparent py-3 outline-none placeholder:text-espresso/50" /></label>
+        <button class="btn-primary">Discover</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="container-x py-28">
+    <SectionHead eyebrow="Destinations" title="Places that stay with you" text="Five regions, handpicked for atmosphere, access and the quality of what waits at the table." href="/destinations" cta="All destinations" />
+    <div class="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-12">
+      {featured.map((d, i) => (
+        <div class={`reveal ${['md:col-span-5', 'md:col-span-7 md:mt-24', 'md:col-span-4', 'md:col-span-4 md:mt-16', 'md:col-span-4'][i]}`}>
+          <Card href={`/destinations/${d.slug}`} kind={d.kind} seed={d.seed} photo={d.photo} eyebrow={`${d.region} · ${d.country}`} title={d.name} text={d.tagline} ratio={ratios[i]} />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-champagne/50 py-28">
+    <div class="container-x">
+      <SectionHead eyebrow="Featured stays" title="Where you stay is the journey" href="/stays" cta="All stays" />
+      <p class="mt-4 text-xs uppercase tracking-[0.16em] text-espresso/50">Sample prices shown for demonstration only</p>
+      <div class="mt-12 grid gap-10 md:grid-cols-3">
+        {featStays.map((s, i) => (
+          <div class={`reveal delay-${i}`}><Card href={`/stays/${s.slug}`} kind={s.kind} seed={s.seed} photo={s.photo} eyebrow={s.type} title={s.name} text={s.description} meta={`${s.location} · ${s.band}`} ratio="aspect-[4/5]" /></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container-x py-28">
+    <SectionHead eyebrow="Curated experiences" title="Moments, not itineraries" href="/experiences" cta="All experiences" />
+    <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {featExp.map((e, i) => (
+        <div class={`reveal ${i % 2 ? 'lg:mt-12' : ''}`}><Card href={`/destinations/${e.destination}`} kind={e.kind} seed={e.seed} photo={e.photo} eyebrow={e.category} title={e.title} meta={`${destName(e.destination)} · ${e.duration}`} ratio="aspect-[3/4]" /></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-espresso py-28 text-ivory">
+    <div class="container-x">
+      <div class="reveal"><p class="eyebrow">Travel inspiration</p><h2 class="h2 mt-4 max-w-2xl">Ideas worth lingering over</h2></div>
+      <div class="mt-14 grid gap-10 md:grid-cols-3">
+        {inspiration.map((a, i) => (
+          <a href={a.href} class={`reveal delay-${i} group block`}>
+            <div class="relative aspect-[4/3] overflow-hidden"><Scene kind={a.kind} seed={a.seed} alt="" class="transition-transform duration-[1200ms] group-hover:scale-105" /></div>
+            <p class="eyebrow mt-5">{a.kicker}</p><h3 class="mt-2 font-serif text-2xl group-hover:text-gold">{a.title}</h3><p class="mt-2 text-ivory/65">{a.text}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container-x grid items-center gap-16 py-28 md:grid-cols-2">
+    <div class="reveal relative aspect-[4/5]"><Scene kind="coast" seed={12} photo={findPhoto('site', 'story')} alt="" /><div class="absolute -bottom-8 -right-4 hidden bg-ivory p-4 md:block"><Logo variant="monogram" /></div></div>
+    <div class="reveal delay-1"><p class="eyebrow">Our story</p><h2 class="h2 mt-4">Travel is a craft, not a transaction.</h2>
+      <p class="lead mt-6">Aurelia began with a simple belief: the best journeys are edited, not accumulated. We choose fewer places, and choose them better: the hotel with a view worth waking for, the guide who grew up there, the table that locals book first.</p>
+      <a href="/about" class="btn-ghost mt-8">Our philosophy <Icon name="arrow-right" size={16} /></a></div>
+  </section>
+  <Newsletter />
+</Layout>

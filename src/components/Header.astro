@@ -1,0 +1,26 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+const path = Astro.url.pathname;
+const active = (h: string) => path === h || path.startsWith(h + '/');
+---
+<header data-header class="sticky top-0 z-40 border-b border-espresso/5 bg-ivory/80 backdrop-blur transition-shadow">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-espresso focus:px-4 focus:py-2 focus:text-ivory">Skip to content</a>
+  <div class="container-x flex h-20 items-center justify-between">
+    <a href="/" aria-label="Aurelia Travel, home"><Logo /></a>
+    <nav aria-label="Primary" class="hidden items-center gap-9 lg:flex">
+      {site.nav.map((n) => <a href={n.href} aria-current={active(n.href) ? 'page' : undefined} class={`text-[0.72rem] uppercase tracking-[0.2em] link-u ${active(n.href) ? 'text-gold' : ''}`}>{n.label}</a>)}
+      <a href="/contact" class="btn-primary !py-2.5">Enquire</a>
+    </nav>
+    <button type="button" data-menu-btn class="p-2 lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu"><Icon name="menu" size={26} /></button>
+  </div>
+  <div id="mobile-menu" data-menu hidden class="fixed inset-x-0 top-20 bottom-0 z-40 overflow-y-auto bg-ivory lg:hidden">
+    <nav aria-label="Mobile" class="container-x py-10">
+      <ul class="space-y-1">
+        {[...site.nav, { label: 'Contact', href: '/contact' }].map((n) => <li><a href={n.href} class="block border-b border-espresso/10 py-5 font-serif text-4xl">{n.label}</a></li>)}
+      </ul>
+      <a href="/contact" class="btn-primary mt-10 w-full">Plan my journey</a>
+    </nav>
+  </div>
+</header>

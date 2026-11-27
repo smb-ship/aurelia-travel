@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Card from '../components/Card.astro';
+import FilterBar from '../components/FilterBar.astro';
+import { experiences, categories } from '../data/experiences';
+import { destinations } from '../data/destinations';
+const name = (s: string) => destinations.find((d) => d.slug === s)?.name ?? '';
+const ratios = ['aspect-[3/4]', 'aspect-[4/3]', 'aspect-[4/5]'];
+---
+<Layout title="Experiences" description="Cultural experiences, nature escapes, culinary journeys, wellness retreats and adventures, curated by Aurelia Travel.">
+  <section class="container-x pb-16 pt-20"><p class="eyebrow">Experiences</p><h1 class="display mt-5 max-w-4xl">Moments worth <em class="italic font-normal">travelling for.</em></h1>
+    <p class="lead mt-6 max-w-xl">Five ways into a place: through its culture, landscapes, kitchens, rituals and wild edges.</p></section>
+  <section class="container-x pb-28">
+    <FilterBar target="exp-grid" placeholder="Search experiences" groups={[{ name: 'category', options: [...categories] }]} />
+    <div id="exp-grid" class="mt-10 grid items-start gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+      {experiences.map((e, i) => (
+        <Card href={`/destinations/${e.destination}`} kind={e.kind} seed={e.seed} photo={e.photo} eyebrow={e.category} title={e.title} text={e.summary} meta={`${name(e.destination)} · ${e.duration}`} ratio={ratios[i % 3]}
+          attrs={{ 'data-category': e.category, 'data-text': `${e.title} ${e.summary} ${e.category} ${name(e.destination)}`.toLowerCase() }} />
+      ))}
+    </div>
+    <p data-empty="exp-grid" hidden class="py-16 text-center font-serif text-2xl text-espresso/60">No experiences match your search.</p>
+  </section>
+</Layout>

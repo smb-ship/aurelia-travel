@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Scene from '../components/Scene.astro';
+import Icon from '../components/Icon.astro';
+import { journeys } from '../data/journeys';
+import { destinations } from '../data/destinations';
+---
+<Layout title="Curated journeys" description="Thoughtfully designed itineraries with suggested days, highlights and private planning.">
+  <section class="container-x pb-12 pt-20"><p class="eyebrow">Curated journeys</p><h1 class="display mt-5 max-w-4xl">Itineraries with <em class="italic font-normal">room to breathe.</em></h1>
+    <p class="lead mt-6 max-w-xl">Suggested journeys to inspire your own. Every one is tailored privately to your dates and pace.</p></section>
+  {journeys.map((j, i) => {
+    const d = destinations.find((x) => x.slug === j.destination)!;
+    return (
+      <section class={`py-20 ${i % 2 ? 'bg-champagne/50' : ''}`}><div class="container-x grid items-start gap-14 md:grid-cols-12">
+        <div class={`reveal relative aspect-[4/5] md:col-span-5 ${i % 2 ? 'md:order-2' : ''}`}><Scene kind={j.kind} seed={j.seed} photo={j.photo} alt={j.title} /></div>
+        <div class={`reveal md:col-span-7 ${i % 2 ? 'md:order-1' : ''}`}>
+          <p class="eyebrow flex flex-wrap items-center gap-x-5 gap-y-1"><a class="link-u" href={`/destinations/${d.slug}`}>{d.name}, {d.country}</a><span class="inline-flex items-center gap-1.5"><Icon name="clock" size={14} />{j.days} days</span></p>
+          <h2 class="h2 mt-4">{j.title}</h2><p class="lead mt-4">{j.summary}</p>
+          <ul class="mt-6 grid gap-2 sm:grid-cols-2">{j.highlights.map((h) => <li class="flex items-center gap-3"><Icon name="check" class="text-gold" />{h}</li>)}</ul>
+          <details class="group mt-8 border-y border-espresso/15">
+            <summary class="flex cursor-pointer list-none items-center justify-between py-4 text-xs font-medium uppercase tracking-[0.2em]">Suggested itinerary<span class="text-gold transition group-open:rotate-45 text-xl leading-none">+</span></summary>
+            <ol class="space-y-5 pb-6">{j.itinerary.map((it) => <li class="grid gap-1 sm:grid-cols-[6rem_1fr]"><span class="text-xs uppercase tracking-[0.16em] text-gold">{it.when}</span><span><strong class="font-serif text-xl font-medium">{it.title}</strong><br /><span class="text-espresso/70">{it.text}</span></span></li>)}</ol>
+          </details>
+          <a href={`/contact?destination=${d.slug}`} class="btn-primary mt-8">Enquire about this journey <Icon name="arrow-right" size={16} /></a>
+        </div></div></section>
+    );
+  })}
+</Layout>

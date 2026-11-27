@@ -1,0 +1,39 @@
+---
+// Generative landscape illustration used as a stand-in for photography.
+// Pass `photo="/images/file.jpg"` to show a real photograph instead.
+interface Props { kind?: string; seed?: number; photo?: string; alt?: string; class?: string }
+const { kind = 'dunes', seed = 1, photo, alt = '', class: cls = '' } = Astro.props;
+const P: Record<string, string[]> = {
+  dunes: ['#F7EBD2', '#EBCFA0', '#D9AD74', '#B9824E', '#8A5A33', '#4E3220'],
+  mountains: ['#F3EBDC', '#DCD0B8', '#B8AC8E', '#8B8A66', '#5C5C41', '#2F2E20'],
+  coast: ['#F6EEDD', '#E2DCC4', '#BCC2A8', '#8FA391', '#5E7567', '#2D3E36'],
+  city: ['#F6E6D2', '#EBCBA9', '#D2A27A', '#A8734F', '#6E4A36', '#35241B'],
+  jungle: ['#F0EBD2', '#D2D3A6', '#A7B27A', '#74874F', '#485B34', '#232E1C'],
+  islands: ['#F8EFDC', '#E8E0C6', '#CFCBA9', '#A5B092', '#6F8068', '#35463A'],
+};
+const c = P[kind] ?? P.dunes;
+const flat = kind === 'coast' || kind === 'islands' ? 0.45 : 1;
+const rnd = (n: number) => { const x = Math.sin(n * 127.1 + seed * 311.7) * 43758.5453; return x - Math.floor(x); };
+const ridge = (base: number, amp: number, layer: number, steps = 7) => {
+  const pts = Array.from({ length: steps + 1 }, (_, i) => [(800 / steps) * i, base - rnd(i + layer * 19) * amp] as [number, number]);
+  let d = `M0 ${pts[0][1].toFixed(1)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x1, y1] = pts[i]; const [x2, y2] = pts[i + 1];
+    d += ` Q${x1.toFixed(1)} ${y1.toFixed(1)} ${((x1 + x2) / 2).toFixed(1)} ${((y1 + y2) / 2).toFixed(1)}`;
+  }
+  return d + ` L800 ${pts[steps][1].toFixed(1)} L800 600 L0 600Z`;
+};
+const layers = [[360, 170], [430, 130], [500, 100], [565, 70]].map(([b, a], i) => ridge(b, a * flat, i + 1));
+const sunX = 140 + rnd(99) * 520; const sunY = 110 + rnd(98) * 100;
+const id = `sky-${kind}-${seed}`;
+---
+{photo ? (
+  <img src={photo} alt={alt} loading="lazy" decoding="async" class={`absolute inset-0 h-full w-full object-cover ${cls}`} />
+) : (
+  <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role={alt ? 'img' : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : 'true'} class={`absolute inset-0 h-full w-full ${cls}`}>
+    <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color={c[0]} /><stop offset="1" stop-color={c[1]} /></linearGradient></defs>
+    <rect width="800" height="600" fill={`url(#${id})`} />
+    <circle cx={sunX} cy={sunY} r="46" fill="#fff" opacity=".6" />
+    {layers.map((d, i) => <path d={d} fill={c[i + 2]} />)}
+  </svg>
+)}

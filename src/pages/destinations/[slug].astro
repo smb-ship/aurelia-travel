@@ -1,0 +1,73 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Scene from '../../components/Scene.astro';
+import Card from '../../components/Card.astro';
+import Gallery from '../../components/Gallery.astro';
+import EnquiryForm from '../../components/EnquiryForm.astro';
+import Icon from '../../components/Icon.astro';
+import { destinations } from '../../data/destinations';
+import { stays } from '../../data/stays';
+import { experiences } from '../../data/experiences';
+import { journeys } from '../../data/journeys';
+export function getStaticPaths() { return destinations.map((d) => ({ params: { slug: d.slug }, props: { d } })); }
+const { d } = Astro.props;
+const dStays = stays.filter((s) => s.destination === d.slug);
+const dExp = experiences.filter((e) => e.destination === d.slug);
+const dJourneys = journeys.filter((j) => j.destination === d.slug);
+const related = [...destinations.filter((x) => x.region === d.region && x.slug !== d.slug), ...destinations.filter((x) => x.region !== d.region && x.slug !== d.slug)].slice(0, 3);
+---
+<Layout title={`${d.name}, ${d.country}`} description={`${d.tagline} ${d.intro}`.slice(0, 200)}>
+  <section class="relative isolate flex min-h-[72vh] items-end overflow-hidden bg-sand text-ivory">
+    <div class="absolute inset-0 -z-10"><Scene kind={d.kind} seed={d.seed} photo={d.photo} alt={`${d.name}, ${d.country}`} /></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-espresso/80 via-espresso/10 to-transparent"></div>
+    <div class="container-x pb-16 pt-40">
+      <p class="eyebrow !text-ivory/85"><a href="/destinations" class="link-u">Destinations</a> / {d.region}</p>
+      <h1 class="display mt-4">{d.name}</h1><p class="mt-4 font-serif text-2xl italic text-ivory/90">{d.tagline}</p>
+    </div>
+  </section>
+
+  <section class="container-x grid gap-14 py-24 md:grid-cols-12">
+    <p class="reveal font-serif text-3xl leading-snug md:col-span-8 md:text-4xl">{d.intro}</p>
+    <dl class="reveal delay-1 space-y-5 border-t border-espresso/15 pt-6 text-sm md:col-span-4">
+      <div><dt class="eyebrow">Country</dt><dd class="mt-1 text-base">{d.country}</dd></div>
+      <div><dt class="eyebrow">Region</dt><dd class="mt-1 text-base">{d.region}</dd></div>
+      <div><dt class="eyebrow">Best time to go</dt><dd class="mt-1 text-base">{d.bestTime}</dd></div>
+    </dl>
+  </section>
+
+  <section class="bg-champagne/50 py-24"><div class="container-x">
+    <p class="eyebrow">Best experiences</p><h2 class="h2 mt-4">What to do</h2>
+    <ol class="mt-12 grid gap-x-12 md:grid-cols-2">
+      {d.highlights.map((h, i) => <li class="reveal flex items-baseline gap-6 border-t border-espresso/15 py-6"><span class="font-serif text-3xl text-gold">0{i + 1}</span><span class="font-serif text-2xl">{h}</span></li>)}
+    </ol>
+    {dExp.length > 0 && <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">{dExp.map((e) => <div class="reveal"><Card href="/experiences" kind={e.kind} seed={e.seed} photo={e.photo} eyebrow={e.category} title={e.title} text={e.summary} meta={e.duration} ratio="aspect-[4/3]" /></div>)}</div>}
+  </div></section>
+
+  <section class="container-x py-24">
+    <p class="eyebrow">Featured accommodation</p><h2 class="h2 mt-4">Where to stay</h2>
+    <p class="mt-3 text-xs uppercase tracking-[0.16em] text-espresso/50">Sample prices, demonstration data only</p>
+    <div class="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+      {dStays.map((s) => <div class="reveal"><Card href={`/stays/${s.slug}`} kind={s.kind} seed={s.seed} photo={s.photo} eyebrow={s.type} title={s.name} text={s.description} meta={`${s.location} · ${s.band}`} ratio="aspect-[4/3]" /></div>)}
+    </div>
+  </section>
+
+  <section class="container-x pb-24"><p class="eyebrow">Gallery</p><h2 class="h2 mb-10 mt-4">A glimpse of {d.name}</h2><Gallery kind={d.kind} seed={d.seed} name={d.name} photos={d.gallery} /></section>
+
+  <section class="bg-espresso py-24 text-ivory"><div class="container-x">
+    <p class="eyebrow">Travel inspiration</p>
+    {dJourneys.length > 0 ? dJourneys.map((j) => (
+      <div class="mt-4 grid items-end gap-8 md:grid-cols-2"><div><h2 class="h2">{j.title}</h2><p class="mt-4 max-w-lg text-ivory/70">{j.summary}</p></div>
+      <div><p class="flex items-center gap-2 text-sm uppercase tracking-[0.16em] text-ivory/70"><Icon name="clock" size={16} />{j.days} days</p><a href="/journeys" class="btn-light mt-6">See the itinerary</a></div></div>
+    )) : (
+      <div class="mt-4 max-w-3xl"><h2 class="h2">Best for {d.bestTime}.</h2><p class="mt-4 text-ivory/70">Tell us when you’d like to travel and we’ll shape a private journey around {d.name}.</p></div>
+    )}
+  </div></section>
+
+  <section class="container-x py-24"><p class="eyebrow">Keep exploring</p><h2 class="h2 mt-4">Related destinations</h2>
+    <div class="mt-10 grid gap-8 md:grid-cols-3">{related.map((r) => <div class="reveal"><Card href={`/destinations/${r.slug}`} kind={r.kind} seed={r.seed} photo={r.photo} eyebrow={r.region} title={r.name} text={r.tagline} ratio="aspect-[4/3]" /></div>)}</div></section>
+
+  <section class="bg-champagne/50 py-24" id="enquire"><div class="container-x grid gap-14 md:grid-cols-12">
+    <div class="md:col-span-4"><p class="eyebrow">Enquire</p><h2 class="h2 mt-4">Plan your {d.name} journey</h2><p class="lead mt-4">Share a few details and a travel designer will craft a proposal around you.</p></div>
+    <div class="md:col-span-8"><EnquiryForm defaultDest={d.slug} compact note={`I would like to plan a trip to ${d.name}.`} /></div>
+  </div></section>
+</Layout>

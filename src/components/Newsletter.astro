@@ -1,0 +1,13 @@
+---
+const endpoint = import.meta.env.PUBLIC_NEWSLETTER_ENDPOINT ?? '';
+---
+<section class="bg-espresso text-ivory" aria-labelledby="nl-h">
+  <div class="container-x grid gap-10 py-20 md:grid-cols-2 md:items-center">
+    <div class="reveal"><p class="eyebrow">The Aurelia Letter</p><h2 id="nl-h" class="h2 mt-4">One thoughtful email a month.</h2><p class="mt-4 max-w-md text-ivory/70">Quiet corners, seasonal ideas and journeys worth planning. No noise, unsubscribe anytime.</p></div>
+    <form novalidate data-newsletter data-endpoint={endpoint} class="reveal delay-1" aria-label="Newsletter signup">
+      <label for="nl-email" class="sr-only">Email address</label>
+      <div class="flex flex-col gap-3 sm:flex-row"><input id="nl-email" name="email" type="email" autocomplete="email" placeholder="Your email address" class="w-full border-0 border-b border-ivory/40 bg-transparent py-3 text-ivory outline-none placeholder:text-ivory/40 focus:border-gold aria-[invalid=true]:border-[#e0a58f]" /><button type="submit" class="btn-gold shrink-0">Subscribe</button></div>
+      <p data-msg class="mt-3 min-h-[1.25rem] text-sm text-gold" role="status"></p>
+    </form>
+  </div>
+</section>

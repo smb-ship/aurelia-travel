@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Scene from '../components/Scene.astro';
+import Icon from '../components/Icon.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { findPhoto } from '../lib/photos';
+const pillars = [
+  { t: 'Edited, never exhaustive', d: 'We would rather show you twelve extraordinary places than twelve hundred adequate ones.' },
+  { t: 'Local at heart', d: 'Guides, makers and hosts who belong to a place are the soul of every journey we shape.' },
+  { t: 'Unhurried by design', d: 'Fewer moves, longer stays and generous gaps, because the best moments are rarely scheduled.' },
+];
+---
+<Layout title="About" description="Aurelia Travel's philosophy, approach and vision for travel beyond the ordinary.">
+  <section class="container-x grid items-end gap-12 pb-20 pt-20 md:grid-cols-2"><div><p class="eyebrow">About Aurelia</p><h1 class="display mt-5">Travel beyond <em class="italic font-normal">the ordinary.</em></h1></div>
+    <p class="lead">Aurelia is a travel discovery and curation brand for people who value atmosphere over itinerary-ticking. This site is a portfolio concept demonstrating the brand and the platform behind it.</p></section>
+  <div class="relative mx-auto aspect-[21/9] w-full max-w-[110rem]"><Scene kind="mountains" seed={22} photo={findPhoto('site', 'about')} alt="" /></div>
+  <section class="container-x py-28"><p class="eyebrow">Philosophy</p><h2 class="h2 mt-4 max-w-3xl">We believe a journey should feel like it was made for you.</h2>
+    <div class="mt-14 grid gap-10 md:grid-cols-3">{pillars.map((p, i) => <div class={`reveal delay-${i} border-t border-gold pt-6`}><span class="font-serif text-4xl text-gold">0{i + 1}</span><h3 class="mt-3 font-serif text-2xl">{p.t}</h3><p class="mt-3 text-espresso/70">{p.d}</p></div>)}</div></section>
+  <section class="bg-champagne/50 py-28"><div class="container-x grid gap-14 md:grid-cols-2">
+    <div class="reveal"><p class="eyebrow">Our approach</p><h2 class="h2 mt-4">From inspiration to itinerary</h2></div>
+    <ol class="reveal space-y-8">{[['Discover', 'Browse destinations, stays and experiences that match your sense of place.'], ['Enquire', 'Tell us your dates, travellers and wishes. No forms with forty fields.'], ['Design', 'A travel designer shapes a private proposal, from rooms to guides to the restaurant on night two.'], ['Travel', 'Go with confidence, and a person to call if anything changes.']].map(([t, d], i) => <li class="flex gap-6"><span class="font-serif text-3xl text-gold">0{i + 1}</span><div><h3 class="font-serif text-2xl">{t}</h3><p class="text-espresso/70">{d}</p></div></li>)}</ol></div></section>
+  <section class="container-x py-28 text-center"><p class="eyebrow">Our vision</p><p class="reveal mx-auto mt-6 max-w-3xl font-serif text-3xl leading-snug md:text-5xl">To make thoughtful travel feel effortless, and to leave every place a little better for our visit.</p>
+    <a href="/contact" class="btn-primary mt-10">Begin a conversation <Icon name="arrow-right" size={16} /></a></section>
+  <Newsletter />
+</Layout>
